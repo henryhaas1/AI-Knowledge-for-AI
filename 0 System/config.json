@@ -1,0 +1,623 @@
+{
+ "feeds": [
+  {
+   "name": "Anthropic website",
+   "url": "https://www.anthropic.com/sitemap.xml",
+   "only": "anthropic\\.com/(news|research|science|institute|features|physical-ai|podcast|constitution|claude-|economic-futures|responsible-scaling|system-cards|threat|transparency|conjectures|policy-on|candid|project)"
+  },
+  {
+   "name": "Anthropic alignment blog",
+   "url": "https://alignment.anthropic.com/",
+   "kind": "links",
+   "only": "alignment\\.anthropic\\.com/20\\d\\d/"
+  },
+  {
+   "name": "Anthropic interpretability (Transformer Circuits)",
+   "url": "https://transformer-circuits.pub/",
+   "kind": "links",
+   "only": "transformer-circuits\\.pub/20\\d\\d/"
+  },
+  {
+   "name": "Anthropic red team",
+   "url": "https://red.anthropic.com/",
+   "kind": "links",
+   "only": "anthropic\\.com/(research/(?!team)|20\\d\\d/)"
+  },
+  {
+   "name": "Claude developer blog (claude.dev)",
+   "url": "https://claude.dev/rss.xml"
+  },
+  {
+   "name": "Claude blog",
+   "url": "https://claude.com/blog/rss.xml"
+  },
+  {
+   "name": "Claude articles and guides",
+   "url": "https://claude.com/sitemap.xml",
+   "only": "^https://claude\\.com/resources/(articles|guides)/",
+   "background": true
+  },
+  {
+   "name": "Claude platform docs",
+   "url": "https://platform.claude.com/llms.txt",
+   "only": "platform\\.claude\\.com/docs/en/(?!api/)",
+   "background": true
+  },
+  {
+   "name": "Claude Code docs",
+   "url": "https://code.claude.com/docs/llms.txt",
+   "only": "code\\.claude\\.com/docs/en",
+   "background": true
+  },
+  {
+   "name": "Claude Academy",
+   "url": "https://academy.claude.com/sitemap.xml",
+   "only": "academy\\.claude\\.com/(courses|tutorials|use-cases)/",
+   "background": true
+  },
+  {
+   "name": "OpenAI",
+   "url": "https://openai.com/news/rss.xml",
+   "group": true
+  },
+  {
+   "name": "Google DeepMind",
+   "url": "https://deepmind.google/blog/rss.xml",
+   "group": true
+  },
+  {
+   "name": "Google AI",
+   "url": "https://blog.google/technology/ai/rss/",
+   "group": true
+  },
+  {
+   "name": "Google Research",
+   "url": "https://research.google/blog/rss/",
+   "group": true
+  },
+  {
+   "name": "Microsoft Research",
+   "url": "https://www.microsoft.com/en-us/research/feed/",
+   "group": true
+  },
+  {
+   "name": "Mistral",
+   "url": "https://mistral.ai/rss.xml",
+   "group": true
+  },
+  {
+   "name": "Hugging Face",
+   "url": "https://huggingface.co/blog/feed.xml",
+   "group": true
+  },
+  {
+   "name": "Model Context Protocol",
+   "url": "https://blog.modelcontextprotocol.io/index.xml",
+   "group": true
+  },
+  {
+   "name": "METR",
+   "url": "https://metr.org/feed.xml",
+   "group": true
+  },
+  {
+   "name": "Epoch AI",
+   "url": "https://epochai.substack.com/feed",
+   "group": true
+  },
+  {
+   "name": "Alignment Forum",
+   "url": "https://www.alignmentforum.org/feed.xml",
+   "group": true
+  },
+  {
+   "name": "Transformer News",
+   "url": "https://www.transformernews.ai/feed",
+   "group": true
+  },
+  {
+   "name": "EU AI Act newsletter",
+   "url": "https://artificialintelligenceact.substack.com/feed",
+   "group": true
+  },
+  {
+   "name": "Simon Willison",
+   "url": "https://simonwillison.net/atom/entries/",
+   "group": true
+  },
+  {
+   "name": "Andrej Karpathy",
+   "url": "https://karpathy.bearblog.dev/feed/",
+   "group": true
+  },
+  {
+   "name": "Nathan Lambert (Interconnects)",
+   "url": "https://www.interconnects.ai/feed",
+   "group": true
+  },
+  {
+   "name": "Jack Clark (Import AI)",
+   "url": "https://importai.substack.com/feed",
+   "group": true
+  },
+  {
+   "name": "Zvi Mowshowitz",
+   "url": "https://thezvi.substack.com/feed",
+   "group": true
+  },
+  {
+   "name": "Ethan Mollick",
+   "url": "https://www.oneusefulthing.org/feed",
+   "group": true
+  },
+  {
+   "name": "Sebastian Raschka",
+   "url": "https://magazine.sebastianraschka.com/feed",
+   "group": true
+  },
+  {
+   "name": "Lilian Weng",
+   "url": "https://lilianweng.github.io/index.xml",
+   "group": true
+  },
+  {
+   "name": "Latent Space",
+   "url": "https://www.latent.space/feed",
+   "group": true
+  },
+  {
+   "name": "Dwarkesh Patel",
+   "url": "https://www.dwarkesh.com/feed",
+   "group": true
+  },
+  {
+   "name": "Timothy B. Lee (Understanding AI)",
+   "url": "https://www.understandingai.org/feed",
+   "group": true
+  },
+  {
+   "name": "Gary Marcus",
+   "url": "https://garymarcus.substack.com/feed",
+   "group": true
+  },
+  {
+   "name": "Narayanan and Kapoor (AI as Normal Technology)",
+   "url": "https://www.normaltech.ai/feed",
+   "group": true
+  },
+  {
+   "name": "SemiAnalysis",
+   "url": "https://newsletter.semianalysis.com/feed",
+   "group": true
+  },
+  {
+   "name": "Hamel Husain",
+   "url": "https://hamel.dev/index.xml",
+   "group": true
+  },
+  {
+   "name": "Eugene Yan",
+   "url": "https://eugeneyan.com/rss/",
+   "group": true
+  },
+  {
+   "name": "Neel Nanda",
+   "url": "https://www.neelnanda.io/blog?format=rss",
+   "group": true
+  },
+  {
+   "name": "ChinaTalk",
+   "url": "https://www.chinatalk.media/feed",
+   "group": true
+  }
+ ],
+ "living_pages": "platform\\.claude\\.com|code\\.claude\\.com|support\\.claude\\.com|claude\\.com/(pricing|docs)|/pricing|leaderboard|ai\\.google\\.dev|help\\.openai\\.com|developers\\.openai\\.com",
+ "model_tags": "^(claude|opus|sonnet|haiku|fable|mythos|gpt|o\\d|gemini|gemma|llama|muse|grok|deepseek|qwen|kimi|glm|mistral|nova|phi|minimax|sora|veo|codex)[-.\\w]*\\d[-.\\w]*$",
+ "tags": [
+  "claude-lineup",
+  "pricing",
+  "limits",
+  "claude-app",
+  "claude-code",
+  "cowork",
+  "api",
+  "agent-sdk",
+  "managed-agents",
+  "effort",
+  "thinking",
+  "prompting",
+  "instructions",
+  "claude-md",
+  "skills",
+  "plugins",
+  "hooks",
+  "permissions",
+  "mcp",
+  "connectors",
+  "artifacts",
+  "memory",
+  "context",
+  "compaction",
+  "caching",
+  "subagents",
+  "multi-agent",
+  "agents",
+  "harness",
+  "evals",
+  "judges",
+  "sycophancy",
+  "accuracy",
+  "citations",
+  "writing",
+  "creative",
+  "design",
+  "learning-with-ai",
+  "ai-fluency",
+  "delegation",
+  "privacy",
+  "machine-learning",
+  "neural-networks",
+  "transformers",
+  "tokens",
+  "embeddings",
+  "long-context",
+  "data",
+  "pretraining",
+  "scaling",
+  "post-training",
+  "rl",
+  "reward-hacking",
+  "reasoning",
+  "architectures",
+  "mixture-of-experts",
+  "diffusion",
+  "continual-learning",
+  "distillation",
+  "quantization",
+  "inference",
+  "fine-tuning",
+  "rag",
+  "hallucination",
+  "nondeterminism",
+  "interpretability",
+  "introspection",
+  "consciousness",
+  "model-welfare",
+  "personality",
+  "constitution",
+  "rsp",
+  "system-cards",
+  "alignment",
+  "deception",
+  "sabotage",
+  "oversight",
+  "monitoring",
+  "control",
+  "misuse",
+  "cyber",
+  "bio",
+  "influence-ops",
+  "prompt-injection",
+  "jailbreaks",
+  "poisoning",
+  "security",
+  "existential-risk",
+  "governance",
+  "safety-institutes",
+  "anthropic-company",
+  "openai",
+  "google",
+  "meta",
+  "xai",
+  "microsoft",
+  "amazon",
+  "apple",
+  "nvidia",
+  "deepseek",
+  "qwen",
+  "moonshot",
+  "zhipu",
+  "mistral",
+  "open-weights",
+  "chinese-labs",
+  "startups",
+  "benchmarks",
+  "leaderboards",
+  "model-choice",
+  "frontier-lineup",
+  "vision",
+  "images",
+  "video",
+  "world-models",
+  "speech",
+  "music",
+  "robots",
+  "self-driving",
+  "computer-use",
+  "browsers",
+  "coding-agents",
+  "protocols",
+  "frameworks",
+  "time-horizons",
+  "productivity",
+  "search",
+  "science",
+  "math",
+  "physics",
+  "medicine",
+  "biology",
+  "drug-discovery",
+  "education",
+  "law",
+  "finance",
+  "business",
+  "adoption",
+  "creative-work",
+  "government",
+  "defense",
+  "companions",
+  "customer-service",
+  "jobs",
+  "economy",
+  "inequality",
+  "regulation",
+  "eu",
+  "us-policy",
+  "china",
+  "uk",
+  "copyright",
+  "misinformation",
+  "deepfakes",
+  "elections",
+  "bias",
+  "mental-health",
+  "children",
+  "energy",
+  "environment",
+  "geopolitics",
+  "export-controls",
+  "ethics",
+  "philosophy",
+  "public-opinion",
+  "religion",
+  "chips",
+  "data-centers",
+  "compute",
+  "investment",
+  "funding",
+  "history",
+  "forecasts",
+  "agi-timelines",
+  "recursive-improvement",
+  "people",
+  "reading"
+ ],
+ "same_words": [
+  [
+   "subagent",
+   "subagents",
+   "helper",
+   "helpers",
+   "multi-agent"
+  ],
+  [
+   "hallucination",
+   "hallucinate",
+   "invented",
+   "fabricated",
+   "made-up"
+  ],
+  [
+   "cost",
+   "price",
+   "pricing",
+   "prices"
+  ],
+  [
+   "eval",
+   "evals",
+   "evaluation",
+   "benchmark",
+   "test"
+  ],
+  [
+   "rl",
+   "reinforcement"
+  ],
+  [
+   "rag",
+   "retrieval"
+  ],
+  [
+   "interpretability",
+   "mechanistic"
+  ],
+  [
+   "jobs",
+   "employment",
+   "unemployment",
+   "labor",
+   "labour"
+  ],
+  [
+   "consciousness",
+   "sentience",
+   "welfare"
+  ],
+  [
+   "chip",
+   "chips",
+   "gpu",
+   "gpus",
+   "tpu"
+  ],
+  [
+   "law",
+   "regulation",
+   "legislation",
+   "act"
+  ],
+  [
+   "agi",
+   "superintelligence",
+   "timelines"
+  ],
+  [
+   "doom",
+   "extinction",
+   "existential",
+   "x-risk"
+  ],
+  [
+   "chatgpt",
+   "gpt",
+   "openai"
+  ],
+  [
+   "gemini",
+   "google"
+  ],
+  [
+   "limit",
+   "limits",
+   "quota",
+   "usage"
+  ],
+  [
+   "compaction",
+   "summarizing",
+   "compact"
+  ],
+  [
+   "context",
+   "window"
+  ],
+  [
+   "flattery",
+   "sycophancy",
+   "agreeable",
+   "agree",
+   "agrees"
+  ],
+  [
+   "image",
+   "images",
+   "picture",
+   "pictures"
+  ],
+  [
+   "robot",
+   "robots",
+   "robotics",
+   "humanoid"
+  ],
+  [
+   "open-source",
+   "open-weight",
+   "open-weights"
+  ],
+  [
+   "injection",
+   "prompt-injection"
+  ],
+  [
+   "speed",
+   "latency",
+   "fast"
+  ],
+  [
+   "learn",
+   "learning",
+   "study",
+   "studying",
+   "school"
+  ],
+  [
+   "energy",
+   "electricity",
+   "power"
+  ],
+  [
+   "max",
+   "maximum",
+   "top",
+   "highest"
+  ],
+  [
+   "brief",
+   "briefing",
+   "delegate",
+   "delegating"
+  ],
+  [
+   "forget",
+   "forgets",
+   "forgetting",
+   "memory",
+   "remember"
+  ],
+  [
+   "team",
+   "teams",
+   "multi-agent",
+   "multiple"
+  ],
+  [
+   "programmer",
+   "programmers",
+   "developer",
+   "developers",
+   "engineer",
+   "engineers",
+   "coders"
+  ],
+  [
+   "wrong",
+   "calibration",
+   "calibrated",
+   "confidence",
+   "confident",
+   "mistaken"
+  ],
+  [
+   "ignore",
+   "ignores",
+   "ignoring",
+   "ignored",
+   "follow",
+   "follows",
+   "obey",
+   "adherence"
+  ],
+  [
+   "voice",
+   "speech",
+   "audio",
+   "spoken"
+  ],
+  [
+   "legal",
+   "lawful",
+   "court",
+   "courts",
+   "lawsuit"
+  ],
+  [
+   "book",
+   "books",
+   "copyright",
+   "copyrighted"
+  ],
+  [
+   "bubble",
+   "overinvestment",
+   "valuation"
+  ],
+  [
+   "autoencoder",
+   "autoencoders",
+   "sae",
+   "saes"
+  ]
+ ]
+}

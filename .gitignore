@@ -1,0 +1,11 @@
+# Mac and Python leftovers
+.DS_Store
+__pycache__/
+
+# Git keeps every version, so the zip backups stay on the computer that made them
+0 System/backups/
+0 System/.lock
+
+# Kept on the owner's computer only
+How AI systems work.html
+Private notes/
