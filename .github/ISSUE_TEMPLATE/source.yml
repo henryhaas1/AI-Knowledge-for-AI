@@ -1,0 +1,16 @@
+name: Suggest a source or a topic
+description: Something the library should cover
+title: "[Suggestion] "
+labels: [suggestion]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should be added, and why does it matter?
+    validations: {required: true}
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: The original source is best, such as the paper, the company's own page or the court record
+    validations: {required: false}

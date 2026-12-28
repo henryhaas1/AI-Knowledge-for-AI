@@ -1,0 +1,23 @@
+name: Something is wrong or out of date
+description: A finding that is mistaken, misleading, or no longer true
+title: "[Mistake] "
+labels: [mistake]
+body:
+  - type: input
+    id: finding
+    attributes:
+      label: Which finding?
+      description: The file name and the finding's number
+      placeholder: Education and learning, B1
+    validations: {required: true}
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong with it?
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes:
+      label: A link that shows it
+      placeholder: https://
+    validations: {required: true}

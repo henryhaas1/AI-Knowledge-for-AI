@@ -50,7 +50,7 @@ The status is one of `current`, `partly`, `disputed`, `replaced` or `history`. T
 
 ## Using it with Claude
 
-Download it and open the folder in [Claude Code](https://code.claude.com/docs), then ask your question.
+[Download it as a zip](https://github.com/henryhaas1/ai-research/archive/refs/heads/main.zip), or copy it with Git as below. Then open the folder in [Claude Code](https://code.claude.com/docs), then ask your question.
 
 ```bash
 git clone https://github.com/henryhaas1/ai-research.git
@@ -79,6 +79,15 @@ Run it with no command to see everything it can do.
 
 This is an independent project. It is not made or endorsed by Anthropic or anyone else it cites.
 
-## Found a mistake?
+## Contributing
 
-Open an issue with the file, the finding's number and a link to the source that shows it's wrong.
+Found something wrong, out of date or missing? [Open an issue](../../issues/new/choose), or propose the change yourself. You don't need to know how to code. [CONTRIBUTING](CONTRIBUTING.md) explains both.
+
+## Reusing it
+
+You can copy, share, change and build on this, including for paid work.
+
+- **The research** is under [CC BY 4.0](LICENSE). Give credit, link to the license, and say if you changed anything. For example: "From AI Research by henryhaas1 (github.com/henryhaas1/ai-research), CC BY 4.0."
+- **The code** (`0 System/kb.py`) is under the [MIT License](LICENSE-CODE).
+
+Short quotes from sources still belong to the people who wrote them.

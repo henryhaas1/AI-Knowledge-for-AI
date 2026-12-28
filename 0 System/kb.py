@@ -611,7 +611,7 @@ def summarized():
     if os.path.exists(rn): s |= set(crossrefs(open(rn).read(), names))
     return s
 def c_check(a):
-    n = 0; ALL = {}; total = 0
+    n = 0; ALL = {}; total = 0; aged = 0   # aged: pages that only need a fresh look, which is no fault of the change being checked
     def say(w, m):
         nonlocal n; n += 1
         if n <= 400: print('! %s: %s' % (w, m))
@@ -652,9 +652,10 @@ def c_check(a):
             for name, i in crossrefs(t, tuple(ALL)):
                 f = ALL.get(name, {}).get(i)
                 if f and (f.t_status == 'replaced' or state(f)[0] >= 3): bad.append('%s %s: %s' % (name, i, state(f)[1]))
+            aged += bool(bad)
         if bad: say(b + ' summary', '; '.join(bad[:8]))
     if n > 400: print('%d more not shown; fix these first.' % (n - 400))
-    print('%d findings in %d files. %s' % (total, len(names), 'No problems.' if not n else '%d problems.' % n)); return n
+    print('%d findings in %d files. %s' % (total, len(names), 'No problems.' if not n else '%d problem%s.' % (n, 's' * (n > 1)))); return n - aged
 def scope(t):
     m = re.search(r'^# .+?\n+(.*?)(?=\n\n|\n#)', t, re.S); s = re.sub(r'\s+', ' ', m[1]) if m else ''
     s = re.sub(r'[*`|]', '', s)
@@ -710,4 +711,5 @@ if __name__ == '__main__':
     if len(sys.argv) < 2 or 'c_' + sys.argv[1] not in globals(): print(__doc__); sys.exit(0 if len(sys.argv) < 2 else 1)
     if len(sys.argv) - 2 < dict(search=1, show=2, about=1, who=1, fetch=1, verify=1, skip=1, done=1, drop=2, event=2).get(sys.argv[1], 0):
         die('Not enough after "%s":\n' % sys.argv[1] + '\n'.join(l for l in __doc__.split('\n') if re.search(r'(^  |\| )%s\b' % sys.argv[1], l)))
-    globals()['c_' + sys.argv[1]](sys.argv[2:])
+    out = globals()['c_' + sys.argv[1]](sys.argv[2:])
+    if sys.argv[1] == 'check' and out: sys.exit(1)   # so the automatic check on GitHub fails
