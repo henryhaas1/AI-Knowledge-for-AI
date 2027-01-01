@@ -5,7 +5,7 @@ How to set up and run a coding project (an iOS app, a web tool, a script, a clas
 Researched 9 November 2026 by a Claude research helper, then checked the same day by a separate Claude with fresh context, which re-opened the cited pages; its fixes are in the text. On 28 December 2026 new findings were added and the older ones judged again; dated notes in the "Current?" lines say what changed.
 
 ## In short
-As of 2026-12-28.
+As of 2027-01-01.
 
 - Start coding work on Opus 5.6 at medium effort. Use low effort for quick back-and-forth, raise it where hidden problems are likely, and choose Fable 5.2 for days of unattended work. (E4, E7, E8)
 - Give Claude a check it can run by itself, and say what "done" means. For anything important, have it write the tests first, read them yourself, then stop it from changing them. (C1, C2, C8, C9)
@@ -16,6 +16,8 @@ As of 2026-12-28.
 - Auto mode judges whether an action is dangerous, not whether the code works. Add deny rules for anything you couldn't undo. On a Mac or Linux, turn on the sandbox too, because without it a script can open files a rule was meant to protect. Before using `claude -p` on code you didn't write, read its `.mcp.json` and `.claude/settings.json`: that command starts what they list without asking. (F1, F2, F6, F10)
 - Before a long run without you, settle what "done" is, what Claude may touch, what stops it and who checks the result. In a Project, cloud threads ignore your repository's deny rules and hooks, so protect the main branch on GitHub. (G3, G5, G6)
 - Putting Claude to work on GitHub? By default only people with write access can set it off; leave it that way. A passing check can mean that nothing was reviewed, or that bugs were found, so require a person's approval with a branch rule. Code Review and PR Steward, for organizations, bill on top of the plan: set a spending limit first. (I3, I4, I7, I8, I9, I10)
+- Working alone from your own computer, you need only Git and GitHub's command-line tool, and the repository can stay private. Look at what is being committed before it is pushed, because deleting it later doesn't remove it, and keep video out. (I15, I17, I19, I20)
+- In the desktop app, a side job can run as its own session, listed under the one that suggested it. Commit before you archive a session that has its own worktree. (G19, G20)
 - Building an iPhone app on a Mac? The Claude desktop app can now run it in the simulator and tap through it (a public beta). Don't sign in to real accounts there. (C6, C12)
 
 ## Contents
@@ -696,19 +698,19 @@ As of 2026-12-28.
 - **Bears on:** On this course's evidence, test runs during debugging belong in the main session where failures are visible, and helpers suit look-ups and review; other first-party pages differ (see "Where sources disagree") (helper's inference).
 
 #### G3. Cloud sessions: a fresh clone of what's on GitHub, so push first and write the task as a self-contained ticket with proof
-- **Track:** status: current | by: Anthropic (docs; Addy Osmani) | from: anthropic | published: live | checked: 2026-12-28 | shelf: 120d | about: claude-code, delegation, coding-agents
+- **Track:** status: partly | by: Anthropic (docs; Addy Osmani) | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, delegation, coding-agents
 - **What it says:** A cloud session runs in an Anthropic-managed VM that clones your GitHub repo (not your local checkout), keeps running after you close the laptop, and counts against plan limits with no extra charge. Start one at claude.ai/code, in the mobile app's Code tab, from Desktop, or with `claude --cloud "<task>"`. Push local commits first. Your `~/.claude` settings, local MCP servers and uncommitted files don't travel; put test commands in `CLAUDE.md` and shared skills under `.claude/`. A setup script runs as root before Claude starts and is cached if it finishes in about five minutes. The October 2026 field guide: write each task as a self-contained ticket saying what's wrong, what done looks like and how to prove it (its sample asks Claude to fix a flaky test's root cause in the code rather than the test, and prove it by running the suite 30 times); split parallel sessions along file boundaries; read the summary, then the diff; commit as you go because idle VMs are reclaimed (the conversation comes back, running work doesn't). The cloud docs page's tip "Plan locally, execute in the cloud": plan in plan mode, commit and push the plan file, then `claude --cloud "Execute the plan in docs/…"`. `claude --teleport` pulls a cloud session and its branch into your terminal (one-way). Auto-fix (Claude GitHub App) watches a PR and pushes fixes for CI failures and review comments, asking about ambiguous ones; it can't see merge conflicts.
 - **Source:** Use Claude Code in the cloud, https://code.claude.com/docs/en/claude-code-on-the-web (live doc, undated). Claude Code in the cloud: a field guide to cloud sessions, https://claude.dev/blog/claude-code-in-the-cloud/, 6 October 2026, by Addy Osmani (fetch-tool summary). Read 9 November 2026.
 - **Kind:** Anthropic docs; engineering post
-- **Current?** Current. The docs list Pro, Max and Team plans, and Enterprise users with premium seats or Chat + Claude Code seats; the Academy tutorial also lists Ultra. Not available with an API key or third-party provider. **28 December 2026:** The docs and the guide still say this, and auto-fix still isn't told about merge conflicts. Your own settings never travel, and a thread started by a Project also ignores the deny rules and hooks in the repository (G6).
+- **Current?** Current. The docs list Pro, Max and Team plans, and Enterprise users with premium seats or Chat + Claude Code seats; the Academy tutorial also lists Ultra. Not available with an API key or third-party provider. **28 December 2026:** The docs and the guide still say this, and auto-fix still isn't told about merge conflicts. Your own settings never travel, and a thread started by a Project also ignores the deny rules and hooks in the repository (G6). **1 January 2027:** There is now an exception. `claude --cloud` uploads your local repository instead of cloning in some cases, such as a repository with no GitHub address or one without the Claude GitHub App. That includes uncommitted changes to tracked files, but not new files Git isn't tracking. Pushing first is still the safe habit. (The live page: "plus uncommitted changes to tracked files".)
 - **Bears on:** Long, well-specified tasks whose checks run in the repo suit the cloud; anything needing a local database, a simulator or hardware does not (helper's inference, consistent with the field guide's "stay local" list).
 
 #### G4. Remote Control or a cloud session for a long task: four questions decide it
-- **Track:** status: current | by: Anthropic (Claude Academy) | from: anthropic | published: live | checked: 2026-12-28 | shelf: 120d | about: claude-code, delegation
+- **Track:** status: current | by: Anthropic (Claude Academy) | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, delegation
 - **What it says:** Remote Control keeps the session running on your machine and lets you steer it from a phone or browser (`/remote-control` in a session, or `claude remote-control`); your files, MCP servers and tools stay available, but the computer has to stay on and the `claude` process has to keep running. A cloud session runs from a fresh clone and keeps going with the laptop closed. The Academy tutorial's questions: Is the work already under way in a terminal? (Remote Control; you can't push a terminal session to the cloud.) Does it need something only on your machine? (Remote Control.) Will you have to shut the computer down? (Cloud.) Do you want several tasks at once, or a repo you haven't cloned? (Cloud.) If it needs your machine and your machine can't stay on, neither fits: push code and config and use the cloud, or leave the computer on. "Before you leave any long task running, list what Claude will need for it" and check where each thing lives.
 - **Source:** Choose between a cloud session and Remote Control for a long task, https://academy.claude.com/tutorials/cloud-session-or-remote-control (live, undated). Continue local sessions from any device with Remote Control, https://code.claude.com/docs/en/remote-control, "Requirements", "Remote Control vs cloud sessions", "Limitations" (live doc). Read 9 November 2026.
 - **Kind:** Academy tutorial; Anthropic docs
-- **Current?** Current. The docs say Remote Control is available on Pro, Max, Team and Enterprise plans, not with API keys, and that on Team and Enterprise an Owner must first turn on the Remote Control toggle in Claude Code admin settings. The Academy tutorial also lists Ultra; the docs page doesn't. **28 December 2026:** The tutorial still asks these questions, and the docs page now lists Ultra as well.
+- **Current?** Current. The docs say Remote Control is available on Pro, Max, Team and Enterprise plans, not with API keys, and that on Team and Enterprise an Owner must first turn on the Remote Control toggle in Claude Code admin settings. The Academy tutorial also lists Ultra; the docs page doesn't. **28 December 2026:** The tutorial still asks these questions, and the docs page now lists Ultra as well. **1 January 2027:** A third route now exists: a cloud session can use a folder on your computer while the desktop app stays open (G24).
 - **Bears on:** Remote Control fits when the machine that holds the work can stay on; a cloud session fits when everything the task needs is on GitHub (helper's inference, restating the tutorial's questions).
 
 #### G5. Before any unattended run, answer five questions; then pick the lightest way to start it
@@ -823,6 +825,54 @@ As of 2026-12-28.
 - **Kind:** opinion. Anthropic's advice for people promoting its product at work. The demos are illustrations, and the customer figures on the page are the companies' own.
 - **Current?** Yes. The kit says the steps aren't a ranking or a benchmark.
 - **Find on page:** "The common mistake is adding agents before the checks are reliable"; "What context were you missing"
+
+#### G19. "Nested sessions" is not a Claude feature by name; the nearest thing is a session started from another, listed under it in the sidebar
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, claude-app, multi-agent
+- **What it says:** When Claude notices work outside the current task, it suggests it in the chat. **Start session** runs it on its own, **Start all** gives each of several suggestions its own session, and **Do it here** keeps it in this one. Started from a local session, the new one uses the same environment and sits under the first in the sidebar. **Options** changes its environment, model, worktree or permissions first. The page doesn't say what the new session knows of the old one, or how its result comes back. A side chat (Cmd+;) is different: it answers a question about the session and adds nothing to it.
+- **Source:** Desktop application, https://code.claude.com/docs/en/desktop, "Start a task that Claude suggests" and "Ask a side question without derailing the session". Read 1 January 2027.
+- **Kind:** documented. Anthropic on its own product.
+- **Current?** Yes, on the current layout; the earlier layout shows a card instead. No page read uses the words "nested sessions" for this.
+- **Find on page:** "appears under this session in the"
+
+#### G20. Archiving a desktop session can delete work left in its worktree, so commit first
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, claude-app
+- **What it says:** Files Git ignores, such as `.env`, don't count as changes, so the app can delete them with the worktree. **Archive anyway** throws away uncommitted changes. New files can go without a question once a pull request Claude opened in that session is merged. Otherwise a worktree with changes stays, and for a local session the app removes it about 30 days after the session was archived or last opened.
+- **Source:** Desktop application, https://code.claude.com/docs/en/desktop, "Keep uncommitted changes when a session is archived". Read 1 January 2027.
+- **Kind:** documented. Anthropic on its own product.
+- **Current?** Yes. G8 covers deletion from the `claude agents` screen.
+- **Find on page:** "Desktop removes both about 30 days after"
+
+#### G21. The desktop app can take a change from looking at it to a merged pull request, but needs the GitHub command-line tool to follow one
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, claude-app
+- **What it says:** The diff view shows changes file by file; you can comment on several lines and send the comments together for Claude to fix. Once a pull request is open, the **Changes** card shows its checks, with **Auto-fix** and **Merge when ready** (which the repository must allow). Following a pull request needs `gh` installed and signed in.
+- **Source:** Desktop application, https://code.claude.com/docs/en/desktop, "Review changes with diff view", "Monitor pull request status". Read 1 January 2027.
+- **Kind:** documented. Anthropic on its own product.
+- **Current?** Yes: read on the live guide on 1 January 2027, which describes the app's current layout.
+- **Find on page:** "Merge when ready"
+
+#### G22. A local desktop session can carry on in the cloud, taking a summary of the conversation with it
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, claude-app, context
+- **What it says:** **Continue in cloud**, in the session's menu, starts a cloud session from a summary of the conversation. The dialog says first whether your files move too and whether the local session will be archived. Sessions over SSH can't move this way, and the terminal version has no equivalent.
+- **Source:** Desktop application, https://code.claude.com/docs/en/desktop, "Continue in another surface". Use Claude Code in the cloud, https://code.claude.com/docs/en/claude-code-on-the-web, "Move tasks between terminal and cloud". Read 1 January 2027.
+- **Kind:** documented. Anthropic on its own product.
+- **Current?** Yes: read on the live guide on 1 January 2027. The terminal still can't send a session to the cloud (G4).
+- **Find on page:** "with your conversation carried over as a summary"
+
+#### G23. A session on your computer reaches your phone only once Remote Control connects it, and the computer has to stay awake
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, claude-app
+- **What it says:** Turn on **Remote Control** in the session, type `/remote-control`, or choose in Settings to connect new sessions automatically. That setting also decides whether your phone can start new sessions in your folders. The app must stay open.
+- **Source:** Desktop application, https://code.claude.com/docs/en/desktop, "Control which sessions appear on your other devices". Remote Control, https://code.claude.com/docs/en/remote-control. Read 1 January 2027.
+- **Kind:** documented. Anthropic on its own product.
+- **Current?** Yes. Adds the desktop switches to G4.
+- **Find on page:** "A local session shows up on your other"
+
+#### G24. A cloud session can now use a folder on your computer, if the desktop app stays open
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, permissions, security
+- **What it says:** On Pro, Max, Ultra and Team, a cloud session you start yourself, outside a project, can connect to your computer. Claude asks before using a folder. That folder is separate from the session's own copy of the repository. Commands start there but can reach files outside it, and in auto mode they run without asking. Such a session can't be shared.
+- **Source:** Use Claude Code in the cloud, https://code.claude.com/docs/en/claude-code-on-the-web, "Use a folder on your computer from a cloud session". That section read.
+- **Kind:** documented. Anthropic on its own product.
+- **Current?** Yes. The page lists the app versions it needs.
+- **Find on page:** "Claude can reach files outside it"
 
 ### H. How to organize a repository for Claude
 
@@ -1012,6 +1062,62 @@ As of 2026-12-28.
 - **Kind:** documented. Anthropic on its own product. The page says the defaults are instructions to Claude, so they describe what it aims to do.
 - **Current?** Yes, in public beta. What it is and costs is in I9, and what it can reach in I10.
 - **Find on page:** "Picks one itself"; "PR Steward can make the same fix again"; "they describe what PR Steward aims to do"
+
+#### I15. To work with GitHub from your own computer, Claude needs only Git and the GitHub command-line tool; the Claude GitHub App is for cloud work
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, permissions
+- **What it says:** In a local session Claude commits, pushes and opens pull requests with the `git` and `gh` already signed in on your machine. Cloud sessions on private repositories, auto-fix, projects and GitHub Actions need the Claude GitHub App, which you can limit to chosen repositories. `/web-setup` is the other way in, but hands over a token that reaches every repository you can (G17).
+- **Source:** Use Claude Code in the cloud, https://code.claude.com/docs/en/claude-code-on-the-web, "GitHub authentication options"; Desktop application, https://code.claude.com/docs/en/desktop, "Monitor pull request status". Read in the GitHub parts, 1 January 2027.
+- **Kind:** documented for what each route does. That a person working alone needs only the first is this library's reading.
+- **Current?** Yes. The App's wide permissions are in I2.
+- **Find on page:** "GitHub authentication options"
+
+#### I16. The GitHub connector in chat only reads files from one branch: no history, pull requests or issues, and no edits
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-app, connectors, privacy
+- **What it says:** On every plan, including Free, you can add a repository to a chat, or chosen files to a project. Claude gets file names and contents only. A project's copy updates when you click "Sync now". Only a project you haven't shared can hold GitHub files. To change code, Anthropic points you to Claude Code.
+- **Source:** GitHub integration, https://claude.com/docs/connectors/github ; Use the GitHub integration, https://support.claude.com/en/articles/10167454-use-the-github-integration. Both read in full.
+- **Kind:** documented. Anthropic on its own product.
+- **Current?** Yes: the help article was updated on 1 December 2026, and the connector guide says the same.
+- **Find on page:** "see commit history, pull requests, or issues"; "We do not retrieve commit history"
+
+#### I17. On a free GitHub account, a private repository gets no branch protection and no GitHub Pages site
+- **Track:** status: current | by: GitHub | from: outside | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, security, permissions
+- **What it says:** Protected branches, rulesets and Pages work only in public repositories on GitHub Free; private ones need Pro or higher. Verified students aged 13 and up can get Pro free through GitHub Education. A Pages site published from a private repository is still public. So advice to protect the main branch from agents can't be followed on a free private repository.
+- **Source:** https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches ; https://docs.github.com/en/get-started/learning-about-github/githubs-plans ; https://education.github.com/pack. Relevant parts read.
+- **Kind:** documented. GitHub on its own service.
+- **Current?** Yes. It limits the advice in G6 and I10.
+- **Find on page:** "Protected branches are available in public repositories"; "Free GitHub Pro while you are a student"
+
+#### I18. A cloud session can't delete a branch or push a tag on GitHub, but it can push to main unless GitHub stops it
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, security, permissions
+- **What it says:** In Anthropic's cloud, GitHub credentials stay outside the machine Claude works on, and a go-between adds them. It refuses branch deletions and pushes of anything but a branch. It doesn't limit which branch gets pushed to; that takes branch protection on GitHub.
+- **Source:** Configure cloud environments, https://code.claude.com/docs/en/cloud-environments, "GitHub proxy". That section read.
+- **Kind:** documented. Anthropic on its own product.
+- **Current?** Yes. On a free private repository that protection isn't available (I17).
+- **Find on page:** "limit which branches a push can update"
+
+#### I19. GitHub refuses files over 100 MB, so keep video out of a repository an agent commits to
+- **Track:** status: current | by: GitHub | from: outside | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code
+- **What it says:** Git warns above 50 MiB and GitHub blocks files above 100 MiB. GitHub recommends keeping a repository under 1 GB. Its add-on for large files, Git LFS, doesn't work with GitHub Pages.
+- **Source:** https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github ; https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage. Read in full.
+- **Kind:** documented. GitHub on its own limits. Keeping video out is this library's advice.
+- **Current?** Yes: GitHub's live pages gave these limits on 1 January 2027.
+- **Find on page:** "GitHub blocks files larger than 100 MiB"; "Git LFS cannot be used with GitHub Pages"
+
+#### I20. Deleting a file doesn't take it off GitHub: old versions stay in the history, so check what an agent commits before it is pushed
+- **Track:** status: current | by: GitHub | from: outside | published: live | checked: 2027-01-01 | shelf: 365d | about: claude-code, privacy, security
+- **What it says:** Removing something from history takes a special tool and a forced push. Even then, old versions can still be reached through their ID, pull requests and other people's copies, until GitHub Support helps. If a password or key leaked, cancel it first.
+- **Source:** Removing sensitive data from a repository, https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository. Main sections read.
+- **Kind:** documented. GitHub on its own service.
+- **Current?** Yes: GitHub's live page still gives this procedure and the same warning about old copies.
+- **Find on page:** "reachable to users who know the commit SHA"
+
+#### I21. GitHub sells its own Claude coding agent, billed through Copilot, not your Claude plan
+- **Track:** status: current | by: GitHub | from: outside | published: live | checked: 2027-01-01 | shelf: 30d | about: coding-agents, pricing
+- **What it says:** On paid Copilot plans you can give Claude an issue or a prompt on github.com, in GitHub's phone app or in VS Code, and it opens a pull request. It is in public preview, is built on Anthropic's Agent SDK, uses Copilot credits and Actions minutes, and must be switched on in settings.
+- **Source:** Third-party coding agents, https://docs.github.com/en/copilot/concepts/agents/anthropic-claude. Read in full.
+- **Kind:** documented. GitHub on its own product.
+- **Current?** Yes, in preview. Plans and models change often.
+- **Find on page:** "Available for all paid Copilot plans"
 
 ## Changes since the 31 October research
 

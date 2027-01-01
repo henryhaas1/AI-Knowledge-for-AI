@@ -12,7 +12,7 @@ Notes on method:
 - Things already covered elsewhere are pointed to, not repeated: what each artifact kind is, sharing, storage and export basics ("Feature map - skills, plugins, connectors, artifacts and scheduling.md", section E); the Office add-ins and file creation at a glance ("The Claude app - surfaces, models and settings.md", A7, A8, E3); creative-course lessons 5 to 7, the "No AI first" outcomes and the "artifact effect" ("AI Fluency.md", B5, B6, C5, D3); student presentations, charting your own data and re-running a paper's statistics ("Learning and schoolwork.md", F6, F9, G6); voice profiles ("Organizing files and knowledge.md", E5; 31 October "Writing quality.md", finding 28); the frontend-design and doc-coauthoring skills ("Writing quality.md", findings on those skills).
 
 ## In short
-As of 2026-12-28.
+As of 2027-01-01.
 
 1. **Start with who it is for and what it must do.** Give Claude your real material, name every part you want back, and show an example of the look you like. An example beats a long description. (A1, A3, A4)
 2. **Say that looks matter, and be specific.** Name fonts, colors and things to avoid. Opus 5.6 keeps visuals simple unless asked; in Anthropic's testing, adding "Make visuals look better." improved most visuals but took longer. (A5)
@@ -375,12 +375,12 @@ As of 2026-12-28.
 - **Bears on:** The Word QA prompts work for any long report: consistent terms, working cross-references, and numbering. (helper's inference)
 
 #### F3. Prototypes: ask for clickable screens, every state, and written-down decisions
-- **Track:** status: partly | by: Anthropic | from: anthropic | published: live | checked: 2026-12-28 | shelf: 120d | about: design, artifacts, claude-code | see: C9
+- **Track:** status: partly | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: design, artifacts, claude-code | see: C9
 
 - **What it says:** The prototypes tutorial says to say whether a design should be clickable (ask for clickable screens or a working prototype; a Play button marks a clickable artboard). For a whole flow, describe the journey step by step. Before building for real: ask for the empty, error and loading states first, and how the screen behaves with very little data and far more than you expect; name artboards and components clearly; and write decisions in a note on the artboard (for example, why tabs beat a sidebar), where Claude Code can read them. To build it, stay in the Claude Code session that made it, or share the design with edit access and paste its link into Claude Code inside the repository, so the build starts from the real design, not a screenshot. Name existing components in prompts, and point Claude at the folder that holds them in a large codebase. The April 2026 launch post says you can use adjustment knobs to tweak spacing, colour and layout live, with custom sliders Claude makes, then ask Claude to apply your changes across the full design.
 - **Source:** Using Claude for prototypes and UX (URL in B2), sections 1, 2, 3 and 6. Introducing Claude Design by Anthropic Labs, https://anthropic.com/news/claude-design-anthropic-labs, 17 April 2026. Read 9 November 2026.
 - **Kind:** Academy tutorial; Anthropic news
-- **Current?** Current; the launch post describes the April research preview. **28 December 2026:** The tutorial still gives all this advice, but the ready-made sliders come from the April launch of the standalone site, which closed on 14 December, and no current page read mentions them; you can still ask Claude to build sliders for you (C9).
+- **Current?** Current; the launch post describes the April research preview. **28 December 2026:** The tutorial still gives all this advice, but the ready-made sliders come from the April launch of the standalone site, which closed on 14 December, and no current page read mentions them; you can still ask Claude to build sliders for you (C9). **1 January 2027:** The Claude Design help page adds two shortcuts: "Hand off to Claude Code" in the menu under a design's name, and `/design` in Claude Code to start one.
 - **Bears on:** For an app project, a clickable prototype with every state drawn is a cheap way to find gaps before writing code. Coding detail is in "Claude Code and coding projects.md". (helper's inference)
 - **Find on page:** "use adjustment knobs to tweak spacing, color, and layout live"
 
@@ -464,6 +464,22 @@ As of 2026-12-28.
 - **Current?** Yes. It adds to C6 and D3.
 - **Bears on:** A ten-minute class talk comes out at about five to seven slides, fewer if questions come out of the ten minutes. (helper's inference)
 - **Find on page:** "1.5 to 2 minutes per slide"; "a pre-read has to carry the whole narrative itself"
+
+#### F13. Two small vendor tests disagree on which design skill helps Claude make better web pages, and the gains over no skill were uneven
+- **Track:** status: disputed | by: Rams; What a design! (Max Zeshut) | from: outside | published: 2026-12-05 | checked: 2027-01-01 | shelf: 120d | about: design, skills, claude-code, opus-5.5 | see: F4
+- **What it says:** Rams gave Opus 5.5 two marketing briefs and scored the code: UI UX Pro Max 95, Impeccable 88.5, Anthropic's frontend-design 88.2, no skill 87.2, Taste 81.3. On five other briefs it put frontend-design first (91.9) and Impeccable below no skill (82.2 against 85.8). What a design! ran six briefs and had a blind AI critic score the looks: Impeccable 7.6, no skill 6.6, frontend-design 5.6. Impeccable's pages had 10 blocking accessibility failures, against 9 with no skill. So try one skill at a time against none, and check the page yourself.
+- **Source:** Claude design skills, tested side by side, https://www.rams.ai/guides/claude-design-skills ; Best Claude skills for web design, https://whata.design/guides/best-claude-skills-for-design. Main results of both read.
+- **Kind:** measured, but weak: a handful of pages, and each company sells its own design tool and scored with it. Neither ran the skills' own scripts.
+- **Current?** Disputed: the two tests rank Impeccable and frontend-design in opposite orders. Not run on Opus 5.6.
+- **Find on page:** "A few points between averages is noise"; "impeccable won on looks"
+
+#### F14. The Impeccable design plugin checks pages with fixed rules, and its hook runs even when you refuse Claude's own commands
+- **Track:** status: current | by: Paul Bakaus (Impeccable) | from: outside | published: live | checked: 2027-01-01 | shelf: 120d | about: design, skills, hooks, claude-code
+- **What it says:** The plugin adds design commands and dozens of fixed rules that flag common AI design habits without using a model. An optional hook checks each interface file as it is edited. The maker warns that an installed hook runs even when you deny Claude's own commands, so the first edit can download its engine. As evidence of better pages the README offers examples, not a measured comparison.
+- **Source:** pbakaus/impeccable README, https://github.com/pbakaus/impeccable. Read in full.
+- **Kind:** documented. The maker on its own tool.
+- **Current?** Yes. What small tests found is in F13.
+- **Find on page:** "Hooks run outside model approval"
 
 ### G. Creative work and keeping it yours
 
@@ -571,6 +587,7 @@ As of 2026-12-28.
 - **Version history and co-editing in Claude Design.** The prototypes tutorial says people with edit access can work on the canvas at the same time and see each other's changes. The Claude Design help article says two or more people editing at the same time is still basic and may not work reliably, and that there is no version history yet. Plan as if both limits hold (helper's inference).
 - **How to push past generic design.** The custom-webpage use case's tip recommends naming quality benchmarks (its examples: a top-tier consulting report, a premium SaaS product), and several sample prompts use benchmark phrases (flagship quality, Tufte-level information design, named companies and design movements). The 31 October "Judging subjective work.md" file records that, in Anthropic's own design experiment, calling the best designs "museum quality" pulled designs toward one look, and the pptx skill asks for a palette specific to the topic rather than a borrowed one. These fit together if benchmark words set the quality bar while the specific choices come from the subject and your references (helper's inference). Relatedly, two use cases' sample replies chose cream (brand assets) or warm beige (diagram tool) backgrounds, which the pptx skill tells Claude not to use as a default. Those prompts asked for a warm or brand-matched look (match the brand guidelines document and a dawn-inspired feel; warm colours over cold) rather than naming beige, so Claude chose it within the requested look; this is a default-versus-request difference more than a contradiction.
 - **Web page or plain text for a long document.** Thariq Shihipar of the Claude Code team prefers HTML for almost everything, because people actually read it. Developers whose objections InfoQ summarizes say it is harder to read as source, costs more, can carry unsafe code and is harder to track in git. Neither side offers measurements (F8).
+- **Which design skill helps, if any.** Two small tests by companies that sell design tools rank Impeccable and frontend-design in opposite orders. Use one at most, and compare it with none on your own page. (F13)
 
 ## What first-party sources don't cover
 

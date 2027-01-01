@@ -1,6 +1,6 @@
 # Index
 
-Every topic file, one line each. Made by `kb.py index` on 2026-12-28; do not edit by hand. "Look again" counts findings that may be out of date. 5639 findings.
+Every topic file, one line each. Made by `kb.py index` on 2027-01-01; do not edit by hand. "Look again" counts findings that may be out of date. 5659 findings.
 
 
 ## 1 Models
@@ -27,7 +27,7 @@ Every topic file, one line each. Made by `kb.py index` on 2026-12-28; do not edi
 | [Designing AI systems (December 2026)](3%20Designing%20AI%20systems%20and%20agents/Designing%20AI%20systems%20%28December%202026%29.md) | Researched 25 December 2026 (Claude Opus 5.6). The questions: for designing AI systems, are people better, is AI better, a mix, or do they not need designing any more? What is the best way to design them, and how is that… | 21 | 2026-12-21 | 0 |
 | [Designing AI systems and agents](3%20Designing%20AI%20systems%20and%20agents/Designing%20AI%20systems%20and%20agents.md) | This file covers what Anthropic says about building systems out of Claude: when one well-built request is enough, when to chain steps into a workflow, when to let an agent choose its own steps, when to use several agents,… | 108 | 2026-12-14 | 0 |
 | [Hooks, permissions and hard rules](3%20Designing%20AI%20systems%20and%20agents/Hooks%2C%20permissions%20and%20hard%20rules.md) | What Anthropic's docs say about enforcing "must never" rules with hooks, permission rules, managed settings, sandboxing and connector settings instead of CLAUDE.md text, and which of these actually reach a session in the… | 101 | 2026-10-27 | 0 |
-| [Subagents](3%20Designing%20AI%20systems%20and%20agents/Subagents.md) | What Anthropic's pages say about helper Claudes: what each kind sees, how to define and brief them, what they cost, when not to use them, and how far a helper works as an independent reviewer. | 60 | 2026-12-21 | 0 |
+| [Subagents](3%20Designing%20AI%20systems%20and%20agents/Subagents.md) | What Anthropic's pages say about helper Claudes: what each kind sees, how to define and brief them, what they cost, when not to use them, and how far a helper works as an independent reviewer. | 61 | 2026-12-21 | 0 |
 
 ## 4 Files, memory and context
 
@@ -36,7 +36,7 @@ Every topic file, one line each. Made by `kb.py index` on 2026-12-28; do not edi
 | [Files, memory and organization](4%20Files%2C%20memory%20and%20context/Files%2C%20memory%20and%20organization.md) | How Claude's instruction files, memory features, notes, indexes and logs work, and what Anthropic says about keeping a large file library usable, current and non-contradictory across many chats. It matters for any folder… | 43 | 2026-11-06 | 0 |
 | [Long chats and context](4%20Files%2C%20memory%20and%20context/Long%20chats%20and%20context.md) | What Anthropic says about context rot, very long (1M-token) windows, compaction and its relatives, fresh sessions, hand-off files, the "two failed corrections" advice, context awareness, and where to put long documents.… | 52 | 2026-12-21 | 0 |
 | [Organizing files and knowledge](4%20Files%2C%20memory%20and%20context/Organizing%20files%20and%20knowledge.md) | How to organize what goes inside a project so Claude works well with it: the working folder, file names and formats, size limits, instruction files, reference material and libraries, drafts and old versions, decision… | 54 | 2026-04-15 | 0 |
-| [Projects, folders and workspaces](4%20Files%2C%20memory%20and%20context/Projects%2C%20folders%20and%20workspaces.md) | What "containers" Claude offers for ongoing work (claude.ai projects, Cowork projects, plain working folders, the new Claude Code projects, Claude Science projects, Claude Tag channels), what each one holds, how the levels… | 54 | 2026-11-06 | 0 |
+| [Projects, folders and workspaces](4%20Files%2C%20memory%20and%20context/Projects%2C%20folders%20and%20workspaces.md) | What "containers" Claude offers for ongoing work (claude.ai projects, Cowork projects, plain working folders, the new Claude Code projects, Claude Science projects, Claude Tag channels), what each one holds, how the levels… | 58 | 2026-11-06 | 0 |
 
 ## 5 Checking, judging and accuracy
 
@@ -62,7 +62,7 @@ Every topic file, one line each. Made by `kb.py index` on 2026-12-28; do not edi
 
 | File | What it covers | Findings | Newest source | Look again |
 |---|---|---|---|---|
-| [Making things and creative work](7%20Writing%20and%20making%20things/Making%20things%20and%20creative%20work.md) | This file covers what Anthropic teaches about getting good finished work out of Claude: decks, documents, designs and prototypes, web pages and print pieces, spreadsheets, diagrams and interactive tools, dashboards and… | 51 | 2026-11-09 | 0 |
+| [Making things and creative work](7%20Writing%20and%20making%20things/Making%20things%20and%20creative%20work.md) | This file covers what Anthropic teaches about getting good finished work out of Claude: decks, documents, designs and prototypes, web pages and print pieces, spreadsheets, diagrams and interactive tools, dashboards and… | 53 | 2026-12-05 | 0 |
 | [Writing quality](7%20Writing%20and%20making%20things/Writing%20quality.md) | What Anthropic's docs, posts and public skills say about steering prose: style, length, formatting, examples, generic or "AI-sounding" writing, drafting and revising, voice, and why drafts drift into covering every input.… | 54 | 2026-12-21 | 0 |
 
 ## 8 Building software
@@ -70,7 +70,7 @@ Every topic file, one line each. Made by `kb.py index` on 2026-12-28; do not edi
 | File | What it covers | Findings | Newest source | Look again |
 |---|---|---|---|---|
 | [Building on the Claude Platform](8%20Building%20software/Building%20on%20the%20Claude%20Platform.md) | A guided map of platform.claude.com for someone building their own app or tool with Claude: how to start, how to pick a model, what each building block (Messages API, tools, caching, batches, files, citations, context… | 184 | 2026-12-16 | 0 |
-| [Claude Code and coding projects](8%20Building%20software/Claude%20Code%20and%20coding%20projects.md) | How to set up and run a coding project (an iOS app, a web tool, a script, a class project) with Claude Code, from Anthropic's own courses, docs and posts: which surface to use, what goes in the repository for Claude, the… | 114 | 2026-12-21 | 0 |
+| [Claude Code and coding projects](8%20Building%20software/Claude%20Code%20and%20coding%20projects.md) | How to set up and run a coding project (an iOS app, a web tool, a script, a class project) with Claude Code, from Anthropic's own courses, docs and posts: which surface to use, what goes in the repository for Claude, the… | 127 | 2026-12-21 | 0 |
 
 ## 10 How AI works
 

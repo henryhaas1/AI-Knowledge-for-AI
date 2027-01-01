@@ -5,7 +5,7 @@ What "containers" Claude offers for ongoing work (claude.ai projects, Cowork pro
 Researched 9 November 2026 by a Claude research helper, then checked the same day by a separate Claude with fresh context, which re-opened the cited pages; its fixes are in the text.
 
 ## In short
-As of 2026-12-28.
+As of 2027-01-01.
 
 - Make a project when you keep uploading the same files or explaining the same rules. Give each class, paper or app its own, not one for everything. (B2, H1)
 - When you create one, look for the Project coordinator switch. On, Claude splits the work into parallel threads and reports back in one conversation. Off, you get a classic project, where you start each chat yourself. Only the classic kind can be shared, and only on Team and Enterprise. (D10, D11)
@@ -15,6 +15,8 @@ As of 2026-12-28.
 - Uploaded files are copies. When one changes, upload the new version and replace the old. If your files change often, give Claude the folder on your computer instead. (D6, H3)
 - For work on your computer, use one folder that holds only what the task needs, and keep a backup of anything you can't replace. Threads that work in your folder may not ask before each edit. (C1, C8, D15)
 - New projects use up your limits faster than a single chat. Try one small task first, then run only a few threads at a time. (D4, D16)
+- For one thing you build and judge by eye, such as a website, use ordinary local sessions in one folder. A project earns its place when a goal outlasts one session and keeps producing tasks that can run from GitHub or uploaded files. (D3, D19, D21)
+- Before moving a desktop session into a project, push its code to GitHub. Only the conversation moves. (D18)
 - To keep a classic project's memory out of your other chats, turn off "Use account memory" on its page. In a new project, check in its settings whether your other projects can message it (on by default, though Claude asks before the first message) or read it (off by default). (G1, D13)
 - Dispatch has closed, and so has the separate Claude Science app, except on Enterprise, where it ends on 8 January 2027. If you used either, save or move your old work now; your chats and memory don't move on their own. (Feature map - skills, plugins, connectors, artifacts and scheduling, F7; E5)
 
@@ -220,26 +222,26 @@ Earlier research this file builds on (not repeated here): `Files, memory and org
 
 ### D. Claude Code: the new "projects" and plain project directories
 
-#### D1. The redesigned project is one conversation that runs parallel "threads", with a Library of files
-- **Track:** status: partly | by: Anthropic | from: anthropic | published: live | checked: 2026-12-28 | shelf: 120d | about: claude-code, claude-app, cowork | see: D10
-- **What it says:** In the new project type, you describe what needs doing in one ongoing conversation; Claude, acting as coordinator, starts a separate session (a "thread") for each task, runs them in parallel (usually in the cloud), and reports back. An Overview pane groups threads by state (Ready for review, Waiting on you, Working, Landing, Idle, Resolved). A Library tab holds the files you add and the files threads produce. It's in public beta on Pro and Max at claude.ai/code, the desktop Code tab and the Claude mobile app (not the terminal CLI, the VS Code extension or the JetBrains plugin), and not on Team or Enterprise yet. The rollout started with accounts that have used cloud sessions and have no existing chat or Cowork projects; if the New project button reads "Get started" instead, you must first upgrade or archive the existing claude.ai projects it lists. The "What are projects?" article says existing chat and Cowork projects for some Pro, Max and Ultra users are being moved to this version, with instructions, files, full chat history and scheduled tasks carried over: "Nothing is lost or deleted in the move." Users active in the last 30 days get an email first. Other chat and Cowork projects stay as they are for now. Anthropic's launch post (17 September 2026) frames the design as "from folder to conversation" for multi-part work that takes more than one reply.
+#### D1. The redesigned project is one conversation that runs parallel "threads", with files kept in a Context tab
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, claude-app, cowork | see: D10
+- **What it says:** In the new project type, you describe what needs doing in one ongoing conversation; Claude, acting as coordinator, starts a separate session (a "thread") for each task, runs them in parallel (usually in the cloud), and reports back. An Overview pane groups threads by state (Ready for review, Waiting on you, Working, Landing, Idle, Resolved). A Context tab (called Library until December 2026) holds the files you add and the files threads produce. It's in public beta on Pro, Max, Ultra, Team and Enterprise at claude.ai/code, the desktop Code tab and the Claude mobile app (not the terminal CLI, the VS Code extension or the JetBrains plugin). The "What are projects?" article says existing chat and Cowork projects for some Pro, Max and Ultra users are being moved to this version, with instructions, files, full chat history and scheduled tasks carried over: "Nothing is lost or deleted in the move." Users active in the last 30 days get an email first. Other chat and Cowork projects stay as they are for now. Anthropic's launch post (17 September 2026) frames the design as "from folder to conversation" for multi-part work that takes more than one reply.
 - **Source:** Let Claude coordinate ongoing work with Projects, https://code.claude.com/docs/en/claude-projects, intro note, "How a project is organized", "See what needs you in Overview" (live doc); What are projects?, https://support.claude.com/en/articles/9517075, "The new version of projects (beta)" ("Updated over a week ago"); Projects redesigned: from folder to conversation, https://claude.com/blog/projects-redesigned (17 September 2026). Read 9 November 2026.
 - **Kind:** Anthropic docs; support article; news (blog)
-- **Current?** Current; beta, with a waitlist. Not in the 31 October notes. **28 December 2026:** How the project works is unchanged, apart from the Library now being called Context. Who can have it is out of date: the beta now covers Pro, Max, Ultra, Team and Enterprise, and chat and Cowork as well as Code (D10). The page no longer mentions having to upgrade or archive old projects first.
+- **Current?** Current; beta, with a waitlist. Not in the 31 October notes. **28 December 2026:** How the project works is unchanged, apart from the Library now being called Context. Who can have it is out of date: the beta now covers Pro, Max, Ultra, Team and Enterprise, and chat and Cowork as well as Code (D10). The page no longer mentions having to upgrade or archive old projects first. **1 January 2027:** Read again in full. The tab is called Context, and the plan list is as D10 says. The text above is corrected; status is now current.
 - **Bears on:** If a chat project is migrated, the way it works changes (a coordinator and threads instead of separate chats), so instructions written for the old style may need a second look. (helper's inference)
 
 #### D2. In a Code project: memory for project notes, instructions for the brief, CLAUDE.md for each repository
-- **Track:** status: partly | by: Anthropic | from: anthropic | published: live | checked: 2026-12-28 | shelf: 120d | about: claude-code, memory, claude-md, instructions
-- **What it says:** Every cloud thread starts with the project's repositories and files, its instructions and its memory, each repository's root `CLAUDE.md` (not subfolder `CLAUDE.md` files, path rules, skills, `.claude/settings.json` or `.mcp.json`), your claude.ai connectors, and a cloud environment. Project memory is a set of files Claude writes (requirements, decisions, pitfalls), with a MEMORY.md index every cloud thread reads at start; you can read, edit and delete them in Project settings > Memory. Project instructions (up to 16,000 characters) go to every new thread and the coordinator. The page's rule: put instructions about a repository in its `CLAUDE.md` and notes about the project in project memory. When you correct a thread, also tell Claude to remember the correction so later threads start with it. A thread run on your own computer gets the instructions but not the memory files.
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, memory, claude-md, instructions
+- **What it says:** Every cloud thread starts with the project's repositories and files, its instructions and its memory, each repository's root `CLAUDE.md` with its `.claude/rules/`, skills, agents and commands (not `.mcp.json`, nor the hooks and permission rules in `.claude/settings.json`; rules tied to certain paths don't load at the start), your claude.ai connectors, and a cloud environment. Project memory is a set of files Claude writes (requirements, decisions, pitfalls), with a MEMORY.md index every cloud thread reads at start; you can read, edit and delete them in Project settings > Memory. Project instructions (up to 16,000 characters) go to every new thread and the coordinator. The page's rule: put instructions about a repository in its `CLAUDE.md` and notes about the project in project memory. When you correct a thread, also tell Claude to remember the correction so later threads start with it. A thread run on your own computer gets the instructions but not the memory files.
 - **Source:** Let Claude coordinate ongoing work with Projects (as D1), sections "How a project is organized", "Give a project standing context", "What threads pick up from your repositories", "Run a thread on your own computer". Read 9 November 2026.
 - **Kind:** Anthropic docs
-- **Current?** Current (beta). **28 December 2026:** The three-layer split still holds. What changed is that cloud threads now do load a repository's skills, agents, commands and general rules files; they still skip its hooks, permission settings and .mcp.json, and rules tied to certain paths don't load at the start.
+- **Current?** Current (beta). **28 December 2026:** The three-layer split still holds. What changed is that cloud threads now do load a repository's skills, agents, commands and general rules files; they still skip its hooks, permission settings and .mcp.json, and rules tied to certain paths don't load at the start. **1 January 2027:** Corrected above to match the live page; status is now current.
 - **Find on page:** "Claude in the project conversation, up to 16,000 characters"
 - **Bears on:** This is the clearest first-party split of three layers: the brief (instructions), what's been learned (memory files), and rules tied to one body of material (`CLAUDE.md`). The same split works by hand in any folder: a short instructions file, a notes or decisions file, and per-folder rules. (helper's inference)
 
 #### D3. When a Code project fits, and when something else fits better
-- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2026-12-28 | shelf: 120d | about: claude-code, claude-app
-- **What it says:** A project is worth creating when the work has a goal that lasts longer than one session and keeps producing new tasks. Examples: one goal across many repositories; an area you keep feeding (bugs pasted in as they arrive); a build bigger than one session (its sample: build what a spec file describes); and work that isn't code (a folder of documents you keep asking new questions of, with write-ups landing in the Library). Something else fits better for one task that fits in a session (start a single session), work where every task needs your own machine (local sessions), one task on a schedule with no conversation around it (a scheduled task alone), or several people steering together (Claude Tag).
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, claude-app
+- **What it says:** A project is worth creating when the work has a goal that lasts longer than one session and keeps producing new tasks. Examples: one goal across many repositories; an area you keep feeding (bugs pasted in as they arrive); a build bigger than one session (its sample: build what a spec file describes); and work that isn't code (a folder of documents you keep asking new questions of, with write-ups landing in the Context tab). Something else fits better for one task that fits in a session (start a single session), work where every task needs your own machine (local sessions), one task on a schedule with no conversation around it (a scheduled task alone), or several people steering together (Claude Tag).
 - **Source:** Let Claude coordinate ongoing work with Projects (as D1), sections "When to use a project" and "When something else fits better". Read 9 November 2026.
 - **Kind:** Anthropic docs
 - **Current?** Current (beta). **28 December 2026:** The page gives the same test and the same exceptions. If only some tasks need your own computer, a project still fits, because single threads can run there (D15).
@@ -265,28 +267,29 @@ Earlier research this file builds on (not repeated here): `Files, memory and org
 - **Bears on:** The five headings work as a template for any project's instructions, including non-code ones. The stop-and-say-what's-missing line is directly useful where invented facts would do harm. (helper's inference)
 
 #### D6. Files in a Code project are copies: changes on your computer don't reach the project until you re-upload
-- **Track:** status: partly | by: Anthropic | from: anthropic | published: live | checked: 2026-12-28 | shelf: 30d | about: claude-code, limits
-- **What it says:** Uploads are copies. A change made on your computer afterward doesn't reach the project until you upload the file again and choose Replace. Limits: up to 100 files and 2 GB per pick on the Library tab (single files up to 480 MB); files over 30 MB are skipped in the New project dialog; an added folder brings only its first 100 files up to 200 MB (no files over 30 MB, no hidden files); a project holds up to 10 folders and Google Drive folders combined.
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 30d | about: claude-code, limits
+- **What it says:** Uploads are copies. A change made on your computer afterward doesn't reach the project until you upload the file again and choose Replace. Limits: up to 1,000 files and 2 GB at a time (single files up to 480 MB); uploaded folders leave out hidden files and `node_modules`; a project holds up to 10 folders and Google Drive folders combined.
 - **Source:** Let Claude coordinate ongoing work with Projects (as D1), "Add files and folders". Read 9 November 2026.
 - **Kind:** Anthropic docs
-- **Current?** Current (beta). **28 December 2026:** Uploads are still copies you have to replace yourself. The limits are higher: up to 1,000 files and 2 GB at a time, with single files up to 480 MB. The page no longer lists the 100-file folder limit or the 30 MB limit in the New project dialog.
+- **Current?** Current (beta). **28 December 2026:** Uploads are still copies you have to replace yourself. The limits are higher: up to 1,000 files and 2 GB at a time, with single files up to 480 MB. The page no longer lists the 100-file folder limit or the 30 MB limit in the New project dialog. **1 January 2027:** Limits corrected above; status is now current.
 - **Find on page:** "up to 1,000 files and 2 GB at a time"
 - **Bears on:** Copy-based knowledge goes stale silently; a Cowork working folder reads files in place. No cited page says the same about chat project uploads, but they're uploaded files too, so they likely behave as copies, except documents linked from Google Drive, which Claude 101 says can be linked directly. If the files change often, a live folder (or a linked source) keeps Claude current with less effort. (helper's inference)
 
 #### D7. You don't manage context in a Code project; anything that must survive goes in project memory
-- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2026-12-28 | shelf: 120d | about: claude-code, memory, compaction
-- **What it says:** Threads compact automatically, and the coordinating conversation works from recent messages, recent threads and project memory rather than its full history, so it can keep going as long as the project runs. The page's advice: "Put anything that must never be dropped in project memory."
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, memory, compaction
+- **What it says:** Threads compact automatically, and the coordinating conversation works from recent messages, recent threads and project memory rather than its full history, so it can keep going as long as the project runs. The page's advice is to put anything Claude should remember in project memory.
 - **Source:** Let Claude coordinate ongoing work with Projects (as D1), "Choose models and let Claude manage context". Read 9 November 2026.
 - **Kind:** Anthropic docs
 - **Current?** Current (beta). **28 December 2026:** The wording is softer, telling you to put anything Claude should remember in project memory, but the mechanism is the same.
+- **Find on page:** "the conversation works from recent messages"
 - **Bears on:** Same principle as the 31 October notes on compaction (`Files, memory and organization.md`, A7 and C6): what must survive has to be written somewhere durable, not left in the conversation. (helper's inference)
 
 #### D8. Limits of Code projects: one owner, no sharing, no merging, and delete is permanent
-- **Track:** status: partly | by: Anthropic | from: anthropic | published: live | checked: 2026-12-28 | shelf: 120d | about: claude-code, limits, privacy | see: D13
-- **What it says:** A project belongs to one user and can't be shared; thread transcripts can't be shared either. A thread can't be moved to another project; two projects can't be merged. Delete permanently removes the project, its threads, memory and files (GitHub branches and pull requests stay). A cloud thread's sandbox can fail to resume, losing uncommitted changes, so ask Claude to commit and push on long tasks. Usage: each thread is a full session, the coordinator uses tokens too, and there's an enforced cap of 200 new threads per day. A project uses nothing while idle only if it has no running threads, no watched pull requests and no new messages: an idle thread watching a pull request wakes up and uses your plan again when CI fails or a review comment arrives.
+- **Track:** status: partly | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, limits, privacy | see: D13
+- **What it says:** A project belongs to one user and can't be shared. A thread can't be moved to another project; two projects can't be merged. Delete permanently removes the project, its threads, memory and files (GitHub branches and pull requests stay). A cloud thread's sandbox can fail to resume, losing uncommitted changes, so ask Claude to commit and push on long tasks. Usage: each thread is a full session, and the coordinator uses tokens too. A project uses nothing while idle only if it has no running threads, no watched pull requests and no new messages: an idle thread watching a pull request wakes up and uses your plan again when CI fails or a review comment arrives.
 - **Source:** Let Claude coordinate ongoing work with Projects (as D1), "Limitations", "Pause, archive, or delete a project", "Usage and cost". Read 9 November 2026.
 - **Kind:** Anthropic docs
-- **Current?** Current (beta). **28 December 2026:** One owner, no sharing, no merging and permanent deletion all still hold, now on every plan (D11). The 200-threads-a-day cap is no longer on the page, projects can now message each other (D13), and chats can be moved in, though a thread can't be moved out (D14).
+- **Current?** Current (beta). **28 December 2026:** One owner, no sharing, no merging and permanent deletion all still hold, now on every plan (D11). The 200-threads-a-day cap is no longer on the page, projects can now message each other (D13), and chats can be moved in, though a thread can't be moved out (D14). **1 January 2027:** The sentences on transcripts and the daily cap are gone from the page and from the text above. An idle project now uses your plan only when something wakes it, such as a scheduled task or a watched pull request.
 - **Find on page:** "You can’t merge two projects into one"
 - **Bears on:** Since projects can't be merged or split after the fact, the scoping choice at creation matters more than in a chat project. (helper's inference)
 
@@ -361,6 +364,38 @@ Earlier research this file builds on (not repeated here): `Files, memory and org
 - **Kind:** documented. Anthropic on its own product.
 - **Current?** Current; limits of the beta that may be lifted.
 - **Find on page:** "Data exports don't include the new version of projects yet"; "customer-managed encryption keys, some custom data retention settings"
+
+#### D18. Moving a desktop session into a project brings the conversation, not the code, so push the branch first
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, claude-app, privacy
+- **What it says:** **Move to project** on a local session copies your messages (with anything pasted), Claude's replies, and details such as the title and folder path, then archives the original. Tool output and the folder's code and text files don't move. To bring the code, push the branch to GitHub, add the repository to the project and tell Claude the branch name. Deleting the thread or the project later doesn't delete the original session.
+- **Source:** Let Claude coordinate ongoing work with Projects, https://code.claude.com/docs/en/claude-projects, "Move a local session from the desktop app". Read in full.
+- **Kind:** documented. Anthropic on its own product.
+- **Current?** Yes, in beta. D14 covers chats and cloud sessions.
+- **Find on page:** "the app copies part of it and archives"
+
+#### D19. A cloud thread's code comes back as a branch and a pull request, which the thread then watches and fixes
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, coding-agents, limits
+- **What it says:** Unless told otherwise, a cloud thread works on a new branch. It opens a pull request when asked, and can open one on its own for a bug fix or another concrete change. It then watches that pull request and pushes fixes for failed checks and review comments, even if you turned auto-fix off elsewhere, and that uses your plan. The code must be on github.com, with the Claude GitHub App installed on the repository. To change any of this, write a rule in the project's instructions, such as no pull request until you ask.
+- **Source:** Let Claude coordinate ongoing work with Projects, https://code.claude.com/docs/en/claude-projects, "Review a thread's pull request", "Prerequisites", "What draws on your plan". Read in full.
+- **Kind:** documented. Anthropic on its own product.
+- **Current?** Yes, in beta. For work that was never pushed, see `Claude Code and coding projects.md`, G3.
+- **Find on page:** "whether or not auto-fix is on"
+
+#### D20. To steer a thread or approve what it asks, open the thread; telling the main conversation to go ahead leaves it waiting
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-app, claude-code, permissions
+- **What it says:** Open a thread to read its messages, write to it, answer its permission request or stop it. A follow-up in the main conversation reaches a thread only if Claude matches it to that thread. Changes to the project's instructions, repositories or environment reach new threads, not ones already running.
+- **Source:** Let Claude coordinate ongoing work with Projects, https://code.claude.com/docs/en/claude-projects, "Open a thread when you need control", "Unblock a thread waiting on approval", "Project settings reference". Read in full.
+- **Kind:** documented. Anthropic on its own product.
+- **Current?** Yes, in beta. Adds to D1.
+- **Find on page:** "the prompt is inside that thread"
+
+#### D21. The projects guide doesn't mention previewing a website; the live preview it could be confused with belongs to desktop sessions
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, claude-app, design
+- **What it says:** The guide says where a thread's results show up: in the thread, in the Context tab, and as a pull request. It says nothing of watching a site run. The desktop guide does: in a local session Claude starts the site, opens it in the Browser pane, takes screenshots, clicks and fixes. So for work you judge by eye, a local session is the documented route. A project can still run single threads on your own computer (D15).
+- **Source:** Let Claude coordinate ongoing work with Projects, https://code.claude.com/docs/en/claude-projects, read in full; Desktop application, https://code.claude.com/docs/en/desktop, on previewing your app.
+- **Kind:** documented for the desktop pane. That projects lack a preview is this library's reading of a page that is silent, not something Anthropic says.
+- **Current?** Yes, on 1 January 2027. Look again if projects gain a preview. More on the pane in `Claude Code and coding projects.md`, C6.
+- **Find on page:** "uses your plan faster than a single session"
 
 ### E. Claude Science projects and Claude Tag channels
 

@@ -537,6 +537,14 @@ As of 2026-12-28.
 - **Current?** New here. The page states the drop after five minutes for sessions run without a window, and says the desktop app waits in the same way.
 - **Find on page:** "The Desktop app can’t show the approval dialog"
 
+#### 61. From one desktop session, Claude can read, message, rename and archive your others, but only the ones the app itself runs
+- **Track:** status: current | by: Anthropic | from: anthropic | published: live | checked: 2027-01-01 | shelf: 120d | about: claude-code, claude-app, multi-agent, permissions
+- **What it says:** Ask in plain words what another session concluded, or have Claude tell it something. This covers local, SSH and WSL sessions in the Code tab, not cloud, terminal or VS Code ones, some of which the separate messaging feature reaches (57). By default it sees the 20 most recently active and skips archived ones. A message to a busy session waits until its work ends. Archiving asks first, except in the Auto and Bypass permissions modes.
+- **Source:** Desktop application, https://code.claude.com/docs/en/desktop, "Work across sessions". Read 1 January 2027.
+- **Kind:** documented. Anthropic on its own product.
+- **Current?** Yes. Adds to 57 and 58.
+- **Find on page:** "read what each has been doing"
+
 ### J. Added 28 December 2026: writing a helper's description
 
 #### 59. To have Claude use your helper without being asked, say when in its description and add "use proactively"
